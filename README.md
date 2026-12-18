@@ -123,9 +123,8 @@ npm run build      # genera dist/ listo para publicar
 6. En JARVIS: **Configuración → Conexiones** → pega el Client ID → **Guardar** → **Conectar con Google**.
    Se abrirá la ventana oficial de Google (aquí es donde escribes tu contraseña, nunca en JARVIS). Como la app
    está en modo prueba, Google mostrará «Google no ha verificado esta aplicación»: pulsa *Continuar*.
-7. Opcional: para no tener que pegar el Client ID en cada navegador, guárdalo en GitHub como variable
-   `VITE_GOOGLE_CLIENT_ID` (**Settings → Secrets and variables → Actions → Variables**). Es un identificador
-   público, no un secreto.
+7. Para no tener que pegar el Client ID en cada navegador, ponlo en `.env.production`
+   (`VITE_GOOGLE_CLIENT_ID=...`). Es un identificador público, no un secreto.
 
 Permisos que pide JARVIS: `calendar.events` (leer y crear eventos), `calendar.calendarlist.readonly`
 (elegir qué calendarios ver) y `drive.appdata` (una carpeta oculta y privada de la app; **no** puede ver tus
@@ -145,7 +144,7 @@ Instalar» en la barra de direcciones. Después, en `edge://apps`, menú de JARV
 al iniciar sesión en el dispositivo**.
 
 **Opción 2 · Acceso directo en la carpeta Inicio** (lo hace el script incluido; abre JARVIS en una ventana
-propia de Edge, sin servidores ni procesos residentes):
+propia de Vivaldi, Edge o Chrome, sin servidores ni procesos residentes; elige con `-Navegador vivaldi|edge|chrome`):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\instalar-inicio-windows.ps1 -Url "https://TU_USUARIO.github.io/jarvis/"

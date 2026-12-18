@@ -21,10 +21,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # El Client ID de Google se lee de .env.production (es público, no es un secreto)
       - run: npm run build
-        env:
-          # Opcional: define VITE_GOOGLE_CLIENT_ID en Settings > Secrets and variables > Actions > Variables
-          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
